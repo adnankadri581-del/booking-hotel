@@ -1,7 +1,7 @@
 "use client";
-
+import { Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-export default function HotelsPage() {
+function HotelsContent() {
   const searchParams = useSearchParams();
 
   const destination = searchParams.get("destination");
@@ -249,5 +249,12 @@ h-full
   </div>
 </section>
     </main>
+  );
+}
+export default function HotelsPage() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <HotelsContent />
+    </Suspense>
   );
 }
